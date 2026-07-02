@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fabián Sidonio - Portafolio de Proyectos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #ffffff; }
+    
+    /* Contenedor principal para organizar el menú y el portafolio */
+    .layout-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Menú lateral de navegación */
+    .sidebar-nav {
+      position: sticky;
+      top: 56px;
+      width: 220px;
+      flex-shrink: 0;
+      margin-top: 56px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.76rem;
+    }
+    .sidebar-title {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9a958c;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .sidebar-menu a {
+      text-decoration: none;
+      color: #5d6b78;
+      transition: color 0.2s ease, padding-left 0.2s ease;
+      display: block;
+    }
+    .sidebar-menu a:hover {
+      color: #1a3c5e;
+      padding-left: 4px;
+    }
+
+    /* Estilo del documento (hoja del portafolio) */
+    .doc {
+      box-sizing: border-box; 
+      max-width: 8.27in; 
+      width: 100%;
+      margin: 0;
+      background: inherit;
+      padding: 56px clamp(24px, 5vw, 0.78in) 96px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 15px; line-height: 1.62; color: #20201f;
+      font-weight: 400;
+    }
+    .doc-frame { width: 100%; border-collapse: collapse; }
+    .doc-frame td { padding: 0; }
+    .running-hdr, .running-ftr, .hdr-space, .ftr-space { display: none; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+
+    /* Enlaces de contacto interactivos */
+    .contact-link {
+      color: #4a4a44;
+      text-decoration: none;
+      border-bottom: 1px dotted #a39d92;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .contact-link:hover {
+      color: #1a3c5e;
+      border-bottom: 1px solid #1a3c5e;
+    }
+
+    /* =======================================================
+       REGLAS RESPONSIVE (MÓVILES Y TABLETAS)
+       ======================================================= */
+    
+    /* Para pantallas medianas y tabletas */
+    @media (max-width: 1120px) {
+      .layout-container {
+        flex-direction: column;
+        gap: 0;
+        align-items: center;
+      }
+      .sidebar-nav {
+        position: relative;
+        top: 0;
+        width: 100%;
+        max-width: 8.27in;
+        margin-top: 32px;
+        padding: 0 24px;
+        box-sizing: border-box;
+      }
+      .sidebar-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1rem 1.5rem;
+        border-bottom: 1px solid #e6e3dc;
+        padding-bottom: 1.5rem;
+      }
+      .doc {
+        padding-top: 32px;
+      }
+    }
+
+    /* Para pantallas móviles (menores a 768px) */
+    @media (max-width: 768px) {
+      /* Transformamos la estructura de tabla en divs para que fluya de forma responsive */
+      .doc-frame, .doc-frame tbody, .doc-frame tr, .doc-frame td {
+        display: block !important;
+        width: 100% !important;
+      }
+      
+      .doc {
+        padding: 32px 16px 64px !important; /* Relleno optimizado en móviles */
+      }
+
+      /* Reestructuramos los encabezados de sección para que no se amontonen */
+      .sec {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.5rem !important;
+      }
+      .sec span:last-child {
+        margin-left: 0 !important;
+        font-size: 0.72rem !important;
+      }
+    }
+
+    /* Para teléfonos pequeños (menores a 600px) */
+    @media (max-width: 600px) {
+      /* Los números de proyectos y contenido se apilan verticalmente */
+      .proj {
+        grid-template-columns: 1fr !important;
+        gap: 0.5rem !important;
+      }
+      .proj div:first-child {
+        padding-top: 0 !important;
+        font-size: 1rem !important;
+        border-bottom: 1px solid #ebe8e1;
+        padding-bottom: 0.2rem;
+      }
+
+      /* Las columnas de proyectos y cursos se apilan de manera individual */
+      .mgmt-row, .course-row {
+        grid-template-columns: 1fr !important;
+        gap: 0.25rem !important;
+      }
+
+      /* Forzamos que los enlaces largos se rompan para no desbordar el contenedor */
+      .contact-link {
+        word-break: break-all !important;
+      }
+    }
+
+    /* Configuración específica de impresión */
+    @page { size: A4; margin: 0; }
+    @media print {
+      html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { margin: 0; padding: 0; }
+      .sidebar-nav { display: none !important; } /* Oculta la navegación en el PDF */
+      .layout-container { display: block; }
+      .doc { max-width: none !important; margin: 0 !important;
+             padding: 0 0.78in !important; box-shadow: none !important; border: none !important; }
+      #dc-root, .sc-host { height: auto !important; }
+      .hdr-space, .ftr-space { display: table-cell; height: 0.72in !important; }
+      .running-hdr, .running-ftr { display: flex !important;
+             justify-content: space-between; align-items: baseline;
+             position: fixed !important; left: 0; right: 0; margin: 0 !important;
+             font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+             letter-spacing: 0.08em; text-transform: uppercase; color: #9a958c; }
+      .running-hdr { top: 0; padding: 0.32in 0.78in 0 !important;
+             border-bottom: none; }
+      .running-ftr { bottom: 0; padding: 0 0.78in 0.34in !important; }
+      h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+      figure, pre, blockquote, .proj, .compact-item, .mgmt-row, .course-row { break-inside: avoid; }
+      p, li { orphans: 3; widows: 3; }
+      .sec { break-inside: avoid; break-after: avoid; }
+      header { break-inside: avoid; }
+      .screen-only { display: none !important; }
+      .contact-link { border-bottom: none !important; } /* Elimina el punteado al imprimir */
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout-container">
+  
+  <!-- Barra de Navegación Lateral -->
+  <nav class="sidebar-nav screen-only" aria-label="Navegación del portafolio">
+    <div class="sidebar-title">Contenidos</div>
+    <ul class="sidebar-menu">
+      <li><a href="#sec-ia">01 IA &amp; Agentes</a></li>
+      <li><a href="#sec-auto">02 Automatización</a></li>
+      <li><a href="#sec-dev">03 Software</a></li>
+      <li><a href="#sec-otros">Otros Desarrollos</a></li>
+      <li><a href="#sec-mgmt">Gestión de Proyectos</a></li>
+      <li><a href="#sec-edu">Formación &amp; Docencia</a></li>
+    </ul>
+  </nav>
+
+  <!-- Documento Principal -->
+  <main class="doc">
+    <div class="running-hdr"><span>Fabián Sidonio Rodrigues Rodríguez</span><span>Portafolio de Proyectos</span></div>
+    <div class="running-ftr"><span>Transformación Digital · IA · Automatización</span><span>2026</span></div>
+
+    <table class="doc-frame" role="presentation">
+      <thead><tr><td class="hdr-space"></td></tr></thead>
+      <tbody><tr><td>
+
+    <header style="margin-bottom:2.6rem;">
+      <h1 style="margin:0; font-size:2.6rem; font-weight:400; letter-spacing:-0.02em; line-height:1.04; color:#1a1a18;">Fabián Sidonio Rodrigues Rodríguez</h1>
+      <p style="margin:0.7rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:#1a3c5e;">Portafolio de Proyectos</p>
+      <p style="margin:1.1rem 0 0; font-size:1.12rem; line-height:1.5; color:#3a3a38; font-weight:400;">Transformación Digital · IA Aplicada · Automatización · Adopción Tecnológica</p>
+      <p style="margin:0.45rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.74rem; letter-spacing:0.02em; color:#8a857c;">Microsoft 365 · Copilot Studio · Power Platform · Azure AI Foundry · Modelos locales</p>
+      <p style="margin:1.4rem 0 0; max-width:42em; font-size:1rem; line-height:1.66; color:#34342f;">Especialista en Transformación Digital e Innovación, con experiencia en gestión de proyectos, automatización, IA, desarrollo de soluciones digitales y adopción tecnológica. Identifico o recibo propuestas de digitalización, exploro el mercado, realizo experimentos y pruebas de concepto, y propongo la solución más eficiente en cada caso —ya sea una herramienta existente o un desarrollo interno—, acompañando su implantación y adopción en la organización.</p>
+      
+      <div style="margin-top:1.6rem; padding-top:0.9rem; border-top:1px solid #e6e3dc; display:flex; flex-direction:column; gap:0.42rem; font-family:'IBM Plex Mono',monospace; font-size:0.74rem; letter-spacing:0.03em; color:#7a8a98;">
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem 1.6rem;">
+          <span><span style="color:#b4ada2;">CORREO ·</span> <a href="mailto:fabian.srr@gmail.com" class="contact-link">fabian.srr&#64;gmail.com</a></span>
+          <span><span style="color:#b4ada2;">TEL ·</span> <a href="tel:+34645752043" class="contact-link">+34 645 75 20 43</a></span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem 1.6rem;">
+          <span><span style="color:#b4ada2;">LINKEDIN ·</span> <a href="https://linkedin.com/in/fabiansidonio" target="_blank" rel="noopener" class="contact-link">linkedin.com/in/fabiansidonio</a></span>
+          <span><span style="color:#b4ada2;">UBICACIÓN ·</span> <span style="color:#4a4a44;">León, España</span></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ SECCIÓN 01 ============ -->
+    <div id="sec-ia" class="sec" style="margin:3rem 0 0.6rem; padding-top:1.1rem; border-top:2px solid #1a3c5e; display:flex; align-items:baseline; gap:1.1rem; flex-wrap:wrap;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:1.5rem; font-weight:500; color:#1a3c5e; line-height:1;">01</span>
+      <h2 style="margin:0; font-size:1.55rem; font-weight:500; letter-spacing:-0.015em; color:#1a1a18;">Inteligencia Artificial &amp; Agentes</h2>
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:#a39d92; margin-left:auto;">Entorno Microsoft 365</span>
+    </div>
+
+    <!-- Proyecto 1 -->
+    <article class="proj" style="display:grid; grid-template-columns:2.4rem 1fr; gap:0 1.2rem; padding:1.7rem 0; border-top:1px solid #ebe8e1;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:0.82rem; font-weight:500; color:#1a3c5e; padding-top:0.35rem;">1</div>
+      <div>
+        <h3 style="margin:0; font-size:1.28rem; font-weight:500; line-height:1.22; letter-spacing:-0.01em; color:#1a1a18;">Asistente Virtual de IA para Prevención de Riesgos Laborales</h3>
+        <p style="margin:0.4rem 0 0; font-style:italic; font-size:0.95rem; color:#5d6b78;">Proyecto I+D+i (FEDER · Junta de Castilla y León) · Sector Ferroviario · Arquitectura RAG on-premise</p>
+        <p style="margin:0.8rem 0 0; font-size:0.96rem; line-height:1.64; color:#34342f;">Asistente conversacional de IA para los profesionales de la construcción y el mantenimiento ferroviario. Permite a los trabajadores de campo consultar en lenguaje natural (texto y voz) el contenido de los Planes de Seguridad y Salud (PSS) y recibir un <em>briefing</em> personalizado de su jornada (medidas preventivas, EPIs y maquinaria de la actividad asignada), reduciendo la carga cognitiva y el tiempo de búsqueda en documentación extensa. Proyecto de investigación industrial cofinanciado con Fondos FEDER que culminó en un prototipo validado en pre-producción.</p>
+        <p style="margin:0.6rem 0 0; font-size:0.9rem; line-height:1.62; color:#6c6a62;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:#a39d92;">Técnico — </span>arquitectura de microservicios desplegada <em>on-premise</em> con GPU dedicada para garantizar la privacidad del dato. Combina un motor de inferencia propio, una base de datos vectorial con búsqueda híbrida (semántica + léxica) y generación aumentada por recuperación (RAG) con citas para asegurar la trazabilidad de las respuestas. Incorpora un <em>pipeline</em> que normaliza los documentos PSS y un módulo multimodal (OCR) que interpreta tablas y diagramas; las respuestas se entregan en <em>streaming</em> y el acceso se valida con autenticación corporativa (OAuth 2.0 / SSO). Validado mediante un test ciego y pruebas de estrés con 20 usuarios concurrentes.</p>
+        <div style="margin-top:0.95rem; display:flex; flex-direction:column; gap:0.32rem; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;">
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">STACK</span><span style="color:#4a4a44;">Python · FastAPI · vLLM · LanceDB · RAG · OCR (olmOCR) · Docker · FlutterFlow · OAuth 2.0 · Azure</span></div>
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">ROL</span><span style="color:#1a3c5e;">Project Manager (Asistente)</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Proyecto 2 -->
+    <article class="proj" style="display:grid; grid-template-columns:2.4rem 1fr; gap:0 1.2rem; padding:1.7rem 0; border-top:1px solid #ebe8e1;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:0.82rem; font-weight:500; color:#1a3c5e; padding-top:0.35rem;">2</div>
+      <div>
+        <h3 style="margin:0; font-size:1.28rem; font-weight:500; line-height:1.22; letter-spacing:-0.01em; color:#1a1a18;">Agente de Gestión de Ideas</h3>
+        <p style="margin:0.4rem 0 0; font-style:italic; font-size:0.95rem; color:#5d6b78;">Arquitectura híbrida · Copilot Studio + Azure AI Foundry</p>
+        <p style="margin:0.8rem 0 0; font-size:0.96rem; line-height:1.64; color:#34342f;">Agente de IA orientado a la gestión de ideas de innovación y mejora continua. Recibe una idea a través del chat, guía al usuario en su desarrollo y refinamiento, y la registra automáticamente: envía un correo al responsable y escribe la información estructurada en una lista de SharePoint.</p>
+        <p style="margin:0.6rem 0 0; font-size:0.9rem; line-height:1.62; color:#6c6a62;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:#a39d92;">Técnico — </span>Copilot Studio gestiona por defecto modelos como GPT-4/GPT-4o, actualizados automáticamente por Microsoft sin previo aviso, lo que puede provocar cambios de comportamiento no planificados en producción. Para mitigarlo, el agente desactiva las funciones nativas de IA y los temas predeterminados, y realiza solicitudes HTTP directas para consumir un modelo específico y controlado a través de Azure AI Foundry.</p>
+        <div style="margin-top:0.95rem; display:flex; flex-direction:column; gap:0.32rem; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;">
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">STACK</span><span style="color:#4a4a44;">Copilot Studio · Azure AI Foundry · SharePoint · Microsoft Teams</span></div>
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">ROL</span><span style="color:#1a3c5e;">Desarrollador Principal</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Proyecto 3 -->
+    <article class="proj" style="display:grid; grid-template-columns:2.4rem 1fr; gap:0 1.2rem; padding:1.7rem 0; border-top:1px solid #ebe8e1;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:0.82rem; font-weight:500; color:#1a3c5e; padding-top:0.35rem;">3</div>
+      <div>
+        <h3 style="margin:0; font-size:1.28rem; font-weight:500; line-height:1.22; letter-spacing:-0.01em; color:#1a1a18;">Agente Corporativo con Modelo de IA Local</h3>
+        <p style="margin:0.4rem 0 0; font-style:italic; font-size:0.95rem; color:#5d6b78;">Copilot Studio + pasarela a modelo local · Control de modelo</p>
+        <p style="margin:0.8rem 0 0; font-size:0.96rem; line-height:1.64; color:#34342f;">Agente de Copilot Studio que funciona con un modelo de inteligencia artificial desplegado en local en lugar de los modelos de la nube. El proyecto incluye tanto el agente como la pasarela que lo conecta con el modelo: así se aprovechan todas las bondades de Copilot Studio dentro del ecosistema Microsoft, pero sin depender de modelos externos —el modelo es local, controlado y reproducible—, evitando además los cambios de comportamiento inesperados de las actualizaciones automáticas de la nube.</p>
+        <p style="margin:0.6rem 0 0; font-size:0.9rem; line-height:1.62; color:#6c6a62;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:#a39d92;">Técnico — </span>la pasarela es un proxy ligero en Node.js que expone el modelo, ejecutado localmente con LM Studio, a través de un túnel seguro (Cloudflare Tunnel); el agente de Copilot Studio realiza solicitudes HTTP a ese <em>endpoint</em> en lugar de usar el modelo nativo.</p>
+        <div style="margin-top:0.95rem; display:flex; flex-direction:column; gap:0.32rem; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;">
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">STACK</span><span style="color:#4a4a44;">Copilot Studio · Node.js (http-proxy) · LM Studio · Cloudflare Tunnel</span></div>
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">ROL</span><span style="color:#1a3c5e;">Desarrollador Principal</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Proyecto 4 -->
+    <article class="proj" style="display:grid; grid-template-columns:2.4rem 1fr; gap:0 1.2rem; padding:1.7rem 0; border-top:1px solid #ebe8e1;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:0.82rem; font-weight:500; color:#1a3c5e; padding-top:0.35rem;">4</div>
+      <div>
+        <h3 style="margin:0; font-size:1.28rem; font-weight:500; line-height:1.22; letter-spacing:-0.01em; color:#1a1a18;">Agente Publicador de Noticias</h3>
+        <p style="margin:0.4rem 0 0; font-style:italic; font-size:0.95rem; color:#5d6b78;">Microsoft Viva Engage · Sector Ferroviario</p>
+        <p style="margin:0.8rem 0 0; font-size:0.96rem; line-height:1.64; color:#34342f;">Solución que busca y publica de forma automática y periódica noticias de innovación tecnológica del sector ferroviario en la red social corporativa Microsoft Viva Engage. Mantiene viva la cultura de innovación (en línea con la ISO 56001) sin que nadie tenga que dedicar tiempo cada mes a buscar y redactar las publicaciones manualmente.</p>
+        <p style="margin:0.6rem 0 0; font-size:0.9rem; line-height:1.62; color:#6c6a62;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:#a39d92;">Técnico — </span>el agente dispone de una base de conocimiento con fuentes seleccionadas; se activa mensualmente mediante un flujo de Power Automate, emplea un conector de Microsoft Agent y publica el contenido con una estructura predefinida.</p>
+        <div style="margin-top:0.95rem; display:flex; flex-direction:column; gap:0.32rem; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;">
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">STACK</span><span style="color:#4a4a44;">Copilot Studio · Power Automate · Microsoft Viva Engage</span></div>
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">ROL</span><span style="color:#1a3c5e;">Desarrollador Principal</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Proyecto 5 -->
+    <article class="proj" style="display:grid; grid-template-columns:2.4rem 1fr; gap:0 1.2rem; padding:1.7rem 0; border-top:1px solid #ebe8e1;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:0.82rem; font-weight:500; color:#1a3c5e; padding-top:0.35rem;">5</div>
+      <div>
+        <h3 style="margin:0; font-size:1.28rem; font-weight:500; line-height:1.22; letter-spacing:-0.01em; color:#1a1a18;">Agente de Consulta de Documentación de Obra</h3>
+        <p style="margin:0.4rem 0 0; font-style:italic; font-size:0.95rem; color:#5d6b78;">Copilot Studio · Lenguaje Natural (RAG)</p>
+        <p style="margin:0.8rem 0 0; font-size:0.96rem; line-height:1.64; color:#34342f;">Asistente que permite consultar en lenguaje natural la documentación técnica de un proyecto de obra —extensa, técnica y dispersa— y obtener respuestas concretas y acotadas a la documentación, sin tener que buscar manualmente.</p>
+        <p style="margin:0.6rem 0 0; font-size:0.9rem; line-height:1.62; color:#6c6a62;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:#a39d92;">Técnico — </span>la documentación se indexa para que el agente recupere el fragmento pertinente y genere una respuesta contextualizada (enfoque RAG), integrado en el ecosistema Microsoft y accesible desde web, SharePoint y Microsoft Teams.</p>
+        <div style="margin-top:0.95rem; display:flex; flex-direction:column; gap:0.32rem; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;">
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">STACK</span><span style="color:#4a4a44;">Copilot Studio · Web · SharePoint · Microsoft Teams</span></div>
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">ROL</span><span style="color:#1a3c5e;">Desarrollador Principal</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Proyecto 6 -->
+    <article class="proj" style="display:grid; grid-template-columns:2.4rem 1fr; gap:0 1.2rem; padding:1.7rem 0; border-top:1px solid #ebe8e1;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:0.82rem; font-weight:500; color:#1a3c5e; padding-top:0.35rem;">6</div>
+      <div>
+        <h3 style="margin:0; font-size:1.28rem; font-weight:500; line-height:1.22; letter-spacing:-0.01em; color:#1a1a18;">Despliegue Piloto de Copilot Studio</h3>
+        <p style="margin:0.4rem 0 0; font-style:italic; font-size:0.95rem; color:#5d6b78;">Programa de adopción tecnológica · 11 usuarios</p>
+        <p style="margin:0.8rem 0 0; font-size:0.96rem; line-height:1.64; color:#34342f;">Programa de adopción de Copilot Studio para un equipo de 11 personas. Más allá de la formación, el objetivo es dejar al equipo capacitado para crear y mantener sus propios agentes básicos de forma autónoma, partiendo de casos de uso reales donde la herramienta aporta más valor.</p>
+        <p style="margin:0.6rem 0 0; font-size:0.9rem; line-height:1.62; color:#6c6a62;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:#a39d92;">Técnico — </span>elaboración del material formativo y sesiones prácticas sobre el desarrollo de agentes en Copilot Studio (temas, disparadores, conexión con fuentes de datos y publicación) dentro de la Power Platform.</p>
+        <div style="margin-top:0.95rem; display:flex; flex-direction:column; gap:0.32rem; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;">
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">STACK</span><span style="color:#4a4a44;">Microsoft Copilot Studio · Power Platform</span></div>
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">ROL</span><span style="color:#1a3c5e;">Project Manager / Formador</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Proyecto 7 -->
+    <article class="proj" style="display:grid; grid-template-columns:2.4rem 1fr; gap:0 1.2rem; padding:1.7rem 0; border-top:1px solid #ebe8e1;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:0.82rem; font-weight:500; color:#1a3c5e; padding-top:0.35rem;">7</div>
+      <div>
+        <h3 style="margin:0; font-size:1.28rem; font-weight:500; line-height:1.22; letter-spacing:-0.01em; color:#1a1a18;">AI_nomenclador — Nomenclatura documental con IA</h3>
+        <p style="margin:0.4rem 0 0; font-style:italic; font-size:0.95rem; color:#5d6b78;">Aplicación de escritorio · Google Gemini</p>
+        <p style="margin:0.8rem 0 0; font-size:0.96rem; line-height:1.64; color:#34342f;">Aplicación de escritorio que lee el contenido de documentos de ingeniería civil y edificación y propone automáticamente el nombre normalizado de cada archivo según el estándar de codificación definido (tipo de documento, especialidad, disciplina, descripción y originador) en línea con la metodología BIM. Procesa documentos por lotes y reduce los errores manuales en la codificación documental de proyectos ferroviarios.</p>
+        <p style="margin:0.6rem 0 0; font-size:0.9rem; line-height:1.62; color:#6c6a62;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:#a39d92;">Técnico — </span>desarrollada en Python (Tkinter), envía el contenido de cada documento a un modelo Google Gemini mediante un <em>system-prompt</em> experto especializado en la nomenclatura; se distribuye como ejecutable mediante PyInstaller.</p>
+        <div style="margin-top:0.95rem; display:flex; flex-direction:column; gap:0.32rem; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;">
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">STACK</span><span style="color:#4a4a44;">Python · Tkinter · Google Gemini API · PyInstaller</span></div>
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">ROL</span><span style="color:#1a3c5e;">Desarrollador Principal</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ SECCIÓN 02 ============ -->
+    <div id="sec-auto" class="sec" style="margin:3rem 0 0.6rem; padding-top:1.1rem; border-top:2px solid #1a3c5e; display:flex; align-items:baseline; gap:1.1rem; flex-wrap:wrap;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:1.5rem; font-weight:500; color:#1a3c5e; line-height:1;">02</span>
+      <h2 style="margin:0; font-size:1.55rem; font-weight:500; letter-spacing:-0.015em; color:#1a1a18;">Automatización</h2>
+    </div>
+
+    <!-- Proyecto 8 -->
+    <article class="proj" style="display:grid; grid-template-columns:2.4rem 1fr; gap:0 1.2rem; padding:1.7rem 0; border-top:1px solid #ebe8e1;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:0.82rem; font-weight:500; color:#1a3c5e; padding-top:0.35rem;">8</div>
+      <div>
+        <h3 style="margin:0; font-size:1.28rem; font-weight:500; line-height:1.22; letter-spacing:-0.01em; color:#1a1a18;">Automatización de Sincronización para Viva Engage</h3>
+        <p style="margin:0.4rem 0 0; font-style:italic; font-size:0.95rem; color:#5d6b78;">Arquitectura híbrida · Power Automate + Azure Automation</p>
+        <p style="margin:0.8rem 0 0; font-size:0.96rem; line-height:1.64; color:#34342f;">Solución híbrida para automatizar la sincronización de miembros de comunidades en Viva Engage a partir de grupos de Microsoft Entra ID. Combina un flujo de trabajo en tiempo real que responde de forma inmediata a los cambios con un proceso programado en la nube que actúa como red de seguridad y auditor de consistencia.</p>
+        <p style="margin:0.6rem 0 0; font-size:0.9rem; line-height:1.62; color:#6c6a62;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:#a39d92;">Técnico — </span>El flujo en tiempo real (Power Automate) reacciona ante eventos de alta y baja mediante <em>webhooks</em> de Microsoft Graph. Para mitigar posibles pérdidas de eventos por caídas temporales o saturación, un script PowerShell 5.1 en Azure Automation realiza un inventario comparativo de estado completo de forma periódica, resolviendo la autenticación desatendida mediante credenciales de sistema (PSCredential).</p>
+        <div style="margin-top:0.95rem; display:flex; flex-direction:column; gap:0.32rem; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;">
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">STACK</span><span style="color:#4a4a44;">Power Automate · Azure Automation · PowerShell · Microsoft Graph · Microsoft Entra ID</span></div>
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">ROL</span><span style="color:#1a3c5e;">Desarrollador Principal</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Proyecto 9 -->
+    <article class="proj" style="display:grid; grid-template-columns:2.4rem 1fr; gap:0 1.2rem; padding:1.7rem 0; border-top:1px solid #ebe8e1;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:0.82rem; font-weight:500; color:#1a3c5e; padding-top:0.35rem;">9</div>
+      <div>
+        <h3 style="margin:0; font-size:1.28rem; font-weight:500; line-height:1.22; letter-spacing:-0.01em; color:#1a1a18;">Portal de Gobernanza de Comunidades (VivaSync)</h3>
+        <p style="margin:0.4rem 0 0; font-style:italic; font-size:0.95rem; color:#5d6b78;">ASP.NET Core MVC + SQL Server · Aplicación de Gestión Interna (Microsoft 365)</p>
+        <p style="margin:0.45rem 0 0; font-size:0.82rem; font-family:'IBM Plex Mono',monospace; color:#a39d92;">↳ Solución escalada de «8 · Automatización de Sincronización para Viva Engage»</p>
+        <p style="margin:0.8rem 0 0; font-size:0.96rem; line-height:1.64; color:#34342f;">Aplicación web de administración para Recursos Humanos y Comunicación Interna que permite asociar de forma visual la relación entre múltiples grupos origen de Entra ID y comunidades destino de Viva Engage. Centraliza la gobernanza, soporta asignación múltiple de grupos a una sola comunidad y gestiona de forma interactiva los roles de los usuarios. Permite reducir costes de licenciamiento (evita la dependencia de Entra ID Premium para grupos dinámicos) y descentralizar la administración.</p>
+        <p style="margin:0.6rem 0 0; font-size:0.9rem; line-height:1.62; color:#6c6a62;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:#a39d92;">Técnico — </span>Desarrollada en .NET 8 con Entity Framework Core sobre SQL Server. Incorpora un <em>BackgroundService</em> que procesa auditorías periódicas optimizadas con el patrón PageIterator de Microsoft Graph v6. El algoritmo incluye lógica asimétrica de roles, un escudo de protección de propietarios (OwnerGuard), tolerancia a la consistencia eventual de Graph y frecuencia de sincronización configurable desde la interfaz sin recompilar.</p>
+        <div style="margin-top:0.95rem; display:flex; flex-direction:column; gap:0.32rem; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;">
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">STACK</span><span style="color:#4a4a44;">.NET 8 · ASP.NET Core MVC · Entity Framework Core · SQL Server · Microsoft Graph · IIS</span></div>
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">ROL</span><span style="color:#1a3c5e;">Desarrollador Principal</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Proyecto 10 -->
+    <article class="proj" style="display:grid; grid-template-columns:2.4rem 1fr; gap:0 1.2rem; padding:1.7rem 0; border-top:1px solid #ebe8e1;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:0.82rem; font-weight:500; color:#1a3c5e; padding-top:0.35rem;">10</div>
+      <div>
+        <h3 style="margin:0; font-size:1.28rem; font-weight:500; line-height:1.22; letter-spacing:-0.01em; color:#1a1a18;">Suite de Flujos de Power Automate (Innovación y Acogida)</h3>
+        <p style="margin:0.4rem 0 0; font-style:italic; font-size:0.95rem; color:#5d6b78;">Power Platform · Digitalización de procesos</p>
+        <p style="margin:0.8rem 0 0; font-size:0.96rem; line-height:1.64; color:#34342f;">Conjunto de automatizaciones (flujos de Power Automate) que digitalizan procesos internos de innovación y de acogida de personal: registro de experimentos e ideas, avisos de cambios de estado al equipo, alta de nuevas contrataciones y publicación de noticias. Cada flujo elimina tareas manuales repetitivas y conecta entre sí los pasos del proceso.</p>
+        <p style="margin:0.6rem 0 0; font-size:0.9rem; line-height:1.62; color:#6c6a62;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:#a39d92;">Técnico — </span>los flujos registran la información en listas de SharePoint, publican mensajes en Microsoft Teams y se encadenan para cubrir cada etapa del proceso de forma desatendida.</p>
+        <div style="margin-top:0.95rem; display:flex; flex-direction:column; gap:0.32rem; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;">
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">STACK</span><span style="color:#4a4a44;">Power Automate · SharePoint · Microsoft Teams</span></div>
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">ROL</span><span style="color:#1a3c5e;">Desarrollador Principal</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ SECCIÓN 03 ============ -->
+    <div id="sec-dev" class="sec" style="margin:3rem 0 0.6rem; padding-top:1.1rem; border-top:2px solid #1a3c5e; display:flex; align-items:baseline; gap:1.1rem; flex-wrap:wrap;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:1.5rem; font-weight:500; color:#1a3c5e; line-height:1;">03</span>
+      <h2 style="margin:0; font-size:1.55rem; font-weight:500; letter-spacing:-0.015em; color:#1a1a18;">Scripts y Desarrollos de Software</h2>
+    </div>
+
+    <!-- Proyecto 11 -->
+    <article class="proj" style="display:grid; grid-template-columns:2.4rem 1fr; gap:0 1.2rem; padding:1.7rem 0; border-top:1px solid #ebe8e1;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:0.82rem; font-weight:500; color:#1a3c5e; padding-top:0.35rem;">11</div>
+      <div>
+        <h3 style="margin:0; font-size:1.28rem; font-weight:500; line-height:1.22; letter-spacing:-0.01em; color:#1a1a18;">PSSlite — Generador de Planes de Seguridad y Salud</h3>
+        <p style="margin:0.4rem 0 0; font-style:italic; font-size:0.95rem; color:#5d6b78;">Complemento de Word · Office Add-in · React + TypeScript</p>
+        <p style="margin:0.8rem 0 0; font-size:0.96rem; line-height:1.64; color:#34342f;">Complemento (add-in) para Microsoft Word que ayuda a redactar Planes de Seguridad y Salud en Obra (PSS) sin salir de Word. Desde un panel lateral, el usuario elige bloques de una biblioteca estructurada (17 módulos, ~660 subsecciones), los inserta y los edita directamente en el documento, reutilizando contenido común y convirtiendo una tarea lenta y repetitiva en un proceso rápido y consistente. Es la evolución de un prototipo previo de escritorio (.NET / WPF).</p>
+        <p style="margin:0.6rem 0 0; font-size:0.9rem; line-height:1.62; color:#6c6a62;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:#a39d92;">Técnico — </span>desarrollado como Office Add-in con React y TypeScript; un panel de tareas (<em>task pane</em>) lee la biblioteca central (<code>library.json</code>) e inserta el contenido en el documento con estilos nativos de Word, y un editor enriquecido permite actualizar la biblioteca. El resultado es siempre un <code>.docx</code> real y editable.</p>
+        <div style="margin-top:0.95rem; display:flex; flex-direction:column; gap:0.32rem; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;">
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">STACK</span><span style="color:#4a4a44;">Office Add-in (Office.js) · React · TypeScript · Webpack</span></div>
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">ROL</span><span style="color:#1a3c5e;">Desarrollador Principal</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Proyecto 12 -->
+    <article class="proj" style="display:grid; grid-template-columns:2.4rem 1fr; gap:0 1.2rem; padding:1.7rem 0; border-top:1px solid #ebe8e1;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:0.82rem; font-weight:500; color:#1a3c5e; padding-top:0.35rem;">12</div>
+      <div>
+        <h3 style="margin:0; font-size:1.28rem; font-weight:500; line-height:1.22; letter-spacing:-0.01em; color:#1a1a18;">Evalua — Gestión de evaluaciones de competencias</h3>
+        <p style="margin:0.4rem 0 0; font-style:italic; font-size:0.95rem; color:#5d6b78;">Aplicación web · Node.js + autenticación corporativa</p>
+        <p style="margin:0.8rem 0 0; font-size:0.96rem; line-height:1.64; color:#34342f;">Aplicación web para gestionar la evaluación de competencias de equipos de personas. Permite crear grupos y periodos de evaluación, registrar las valoraciones, consultar el perfil de cada participante con su histórico y un gráfico de progreso, y generar informes individuales y colectivos en Excel.</p>
+        <p style="margin:0.6rem 0 0; font-size:0.9rem; line-height:1.62; color:#6c6a62;"><span style="font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:#a39d92;">Técnico — </span>construida en Node.js con backend propio para despliegue en servidor interno; la versión final incorpora autenticación corporativa (AD/LDAP) y catálogo de personas desde el directorio. La evaluación se estructura en 5 áreas × 3 ítems, con control de cambios y restauración de elementos.</p>
+        <div style="margin-top:0.95rem; display:flex; flex-direction:column; gap:0.32rem; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;">
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">STACK</span><span style="color:#4a4a44;">Node.js · Express · JWT · LDAP (ldapts) · JavaScript</span></div>
+          <div style="display:grid; grid-template-columns:3rem 1fr; gap:0.7rem;"><span style="color:#b4ada2; letter-spacing:0.06em;">ROL</span><span style="color:#1a3c5e;">Desarrollador Principal</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ OTROS DESARROLLOS ============ -->
+    <div id="sec-otros" class="sec" style="margin:3.2rem 0 0.4rem; padding-top:1.1rem; border-top:2px solid #1a3c5e;">
+      <h2 style="margin:0; font-size:1.55rem; font-weight:500; letter-spacing:-0.015em; color:#1a1a18;">Otros Desarrollos y Prototipos</h2>
+      <p style="margin:0.5rem 0 0; max-width:44em; font-size:0.95rem; color:#52524c;">Soluciones adicionales desarrolladas como pruebas de concepto, utilidades internas o productos en evolución.</p>
+    </div>
+
+    <!-- Grupo: IA -->
+    <h4 style="margin:1.6rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:#1a3c5e;">Inteligencia Artificial</h4>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1; margin-top:0.6rem;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">Agente de Onboarding</strong> — Agente conversacional que acompaña a las nuevas incorporaciones, reduce la carga de RRHH y garantiza una acogida consistente.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#a39d92;">Copilot Studio · Microsoft Teams &nbsp;·&nbsp; <span style="color:#7a8a98;">Desarrollador Principal</span></p>
+    </div>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">Virtualis</strong> — Creador modular <em>local-first</em> de rutas de aprendizaje y cursos asistidos por IA, para programas de capacitación interna.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#a39d92;">Node.js · IA generativa &nbsp;·&nbsp; <span style="color:#7a8a98;">Desarrollador Principal</span></p>
+    </div>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">Diagramador</strong> — Herramienta de análisis lingüístico (NLP) con backend FastAPI + spaCy y frontend React/Vite para diagramación de textos sobre un corpus bibliográfico.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#a39d92;">Python · FastAPI · spaCy · React &nbsp;·&nbsp; <span style="color:#7a8a98;">Desarrollador Principal</span></p>
+    </div>
+
+    <!-- Grupo: Automatización -->
+    <h4 style="margin:1.6rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:#1a3c5e;">Automatización</h4>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1; margin-top:0.6rem;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">RPA de Exportación de Trazas OTDR (.sor)</strong> — Automatización que procesa por lotes ficheros de fibra óptica en el software <em>Fiber Trace</em> mediante UI Automation, exportando resultados de forma desatendida. Variantes en Power Automate Desktop y Python (pywinauto).</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">Desarrollador Principal</p>
+    </div>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">Notificador de Cambios Web</strong> — Vigila páginas web y avisa por correo cuando detecta cambios en el contenido (actualizaciones normativas o de publicaciones oficiales). Incluye selector visual de la zona a vigilar y planificador de comprobaciones periódicas.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#a39d92;">Python · Tkinter · BeautifulSoup · SMTP &nbsp;·&nbsp; <span style="color:#7a8a98;">Desarrollador Principal</span></p>
+    </div>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">Scraper de Datos Web</strong> — Recorre páginas web y extrae información estructurada, volcándola a ficheros JSON para su posterior análisis o carga en otros sistemas.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#a39d92;">Python · JavaScript &nbsp;·&nbsp; <span style="color:#7a8a98;">Desarrollador Principal</span></p>
+    </div>
+
+    <!-- Grupo: Software y Productos -->
+    <h4 style="margin:1.6rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:#1a3c5e;">Software y Productos</h4>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1; margin-top:0.6rem;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">Microservicio SincroADApi</strong> — Minimal API en .NET 8 (sin BD) que, consumiendo Microsoft Graph v6, clona miembros entre grupos de Entra ID bajo demanda desde el sistema de RRHH (Factorial). Calcula diferencias en memoria (HashSet) y aplica cambios concurrentemente.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">Desarrollador Principal</p>
+    </div>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">BIMifica</strong> — App de escritorio (Electron) para estandarizar la nomenclatura de archivos BIM conforme a una convención, alineada con la ISO 19650.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">Desarrollador Principal</p>
+    </div>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">Prompto</strong> — Gestor de <em>prompts</em> multiplataforma: extensión de Chrome (Free/Pro) y app nativa de Android (Kotlin · Room) para guardar y reutilizar prompts desde cualquier campo de texto.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">Desarrollador Principal</p>
+    </div>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">Nextok</strong> — App de escritorio (Electron) para gestionar y monitorizar los límites y cuotas de uso de distintas herramientas de IA.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">Desarrollador Principal</p>
+    </div>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">Calculadora de Habilitaciones</strong> — Modelo de cálculo que automatiza la puntuación de habilitaciones de personal mediante una fórmula condicional avanzada, ponderando criterios y aplicando reglas de descarte definidas.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">Desarrollador Principal</p>
+    </div>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">Utilidades de productividad</strong> — Conjunto de micro-herramientas: conversor Markdown→Word (Pandoc), renombrado masivo de archivos (Electron) y unificación de partes de trabajo en Excel (pandas/openpyxl).</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">Desarrollador Principal</p>
+    </div>
+
+    <!-- Grupo: Aplicaciones de Negocio -->
+    <h4 style="margin:1.6rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:#1a3c5e;">Aplicaciones de Negocio · Power Platform y Low-code</h4>
+    <p style="margin:0.5rem 0 0; max-width:44em; font-size:0.92rem; color:#52524c;">Aplicaciones empresariales construidas sobre Microsoft 365 (Power Apps + SharePoint + Power Automate) y FlutterFlow, para digitalizar procesos operativos internos.</p>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1; margin-top:0.6rem;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">App de Registro de Pedidos y Albaranes</strong> (móvil y web) — Gestión de pedidos y albaranes sobre un sitio de SharePoint (usuarios y departamentos desde Navision, pedidos, proveedores, proyectos, biblioteca de albaranes e incidencias), con versiones móvil y de escritorio.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">Project Manager (Asistente) / Desarrollador (Power Apps)</p>
+    </div>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">App de Control de Herramientas</strong> (móvil y tablet) — Control y trazabilidad de herramientas sobre SharePoint (biblioteca con fotos, categorías, fichas técnicas, ubicaciones e historial). La versión web permite ver, crear, editar, eliminar y filtrar; la móvil muestra «mis ítems en posesión» por ubicación de usuario.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">Project Manager (Asistente) / Desarrollador (Power Apps)</p>
+    </div>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">Otras Power Apps de proceso</strong> — Sistema de tickets <em>helpdesk</em>, reserva de salas, control de gastos, evaluación económica de ofertas y directorio documental, todas integradas con SharePoint y flujos de Power Automate.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">Desarrollador Principal</p>
+    </div>
+    <div class="compact-item" style="padding:0.7rem 0; border-top:1px solid #ebe8e1;">
+      <p style="margin:0; font-size:0.96rem; line-height:1.6; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">Apps en FlutterFlow</strong> — Prototipos de aplicaciones móviles nativas (App de Albaranes admin/móvil y <em>app conduce</em>) conectadas a backend propio.</p>
+      <p style="margin:0.25rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">Desarrollador Principal</p>
+    </div>
+
+    <!-- ============ GESTIÓN DE PROYECTOS ============ -->
+    <div id="sec-mgmt" class="sec" style="margin:3.2rem 0 0.4rem; padding-top:1.1rem; border-top:2px solid #1a3c5e;">
+      <h2 style="margin:0; font-size:1.55rem; font-weight:500; letter-spacing:-0.015em; color:#1a1a18;">Gestión de Proyectos</h2>
+      <p style="margin:0.5rem 0 0; max-width:44em; font-size:0.95rem; color:#52524c;">Proyectos de transformación digital, innovación e implantación de software liderados en rol de gestión y coordinación.</p>
+    </div>
+
+    <h4 style="margin:1.6rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:#1a3c5e;">Telice</h4>
+    <div style="margin-top:0.5rem;">
+      <div class="mgmt-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.6rem 0; border-top:1px solid #ebe8e1;">
+        <span style="font-size:0.96rem; color:#34342f;">Diseño e implementación del sistema de gestión de la innovación <strong style="font-weight:600; color:#1a1a18;">ISO 56001</strong></span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98; white-space:nowrap;">Project Manager · 12 meses</span>
+      </div>
+      <div class="mgmt-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.6rem 0; border-top:1px solid #ebe8e1;">
+        <span style="font-size:0.96rem; color:#34342f;">Implementación de <strong style="font-weight:600; color:#1a1a18;">CDE alineado con la norma ISO 19650</strong> y el Plan BIM en la contratación pública</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98; white-space:nowrap;">Project Manager · 6 meses</span>
+      </div>
+      <div class="mgmt-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.6rem 0; border-top:1px solid #ebe8e1;">
+        <span style="font-size:0.96rem; color:#34342f;">Implementación de <strong style="font-weight:600; color:#1a1a18;">plataforma de formación LMS</strong></span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98; white-space:nowrap;">Project Manager · 6 meses</span>
+      </div>
+      <div class="mgmt-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.6rem 0; border-top:1px solid #ebe8e1;">
+        <span style="font-size:0.96rem; color:#34342f;">Implementación de <strong style="font-weight:600; color:#1a1a18;">software de gestión PRL</strong></span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98; white-space:nowrap;">Project Manager (Asistente) · 15 meses</span>
+      </div>
+      <div class="mgmt-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.6rem 0; border-top:1px solid #ebe8e1;">
+        <span style="font-size:0.96rem; color:#34342f;">Implementación de <strong style="font-weight:600; color:#1a1a18;">software de gestión de flotas</strong></span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98; white-space:nowrap;">Project Manager · 6 meses</span>
+      </div>
+      <div class="mgmt-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.6rem 0; border-top:1px solid #ebe8e1;">
+        <span style="font-size:0.96rem; color:#34342f;">Instalación de <strong style="font-weight:600; color:#1a1a18;">boxes modulares con acceso electrónico y georreferenciado</strong> en el área de almacén</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98; white-space:nowrap;">Project Manager (Asistente) · 6 meses</span>
+      </div>
+    </div>
+
+    <h4 style="margin:1.8rem 0 0; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:#1a3c5e;">Black Square</h4>
+    <div style="margin-top:0.5rem;">
+      <div class="mgmt-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.6rem 0; border-top:1px solid #ebe8e1;">
+        <span style="font-size:0.96rem; color:#34342f;">Sistema de <strong style="font-weight:600; color:#1a1a18;">trazabilidad y automatización para la producción de cafés especiales</strong> en Colombia</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98; white-space:nowrap;">Project Manager · 6 meses</span>
+      </div>
+      <div class="mgmt-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.6rem 0; border-top:1px solid #ebe8e1;">
+        <span style="font-size:0.96rem; color:#34342f;">Diseño y fabricación de <strong style="font-weight:600; color:#1a1a18;">vehículo aéreo no tripulado (UAV)</strong> para aplicaciones en zonas urbanas</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98; white-space:nowrap;">Project Manager · 12 meses</span>
+      </div>
+      <div class="mgmt-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.6rem 0; border-top:1px solid #ebe8e1;">
+        <span style="font-size:0.96rem; color:#34342f;">Prototipo de <strong style="font-weight:600; color:#1a1a18;">microscopio de fluorescencia en miniatura</strong> para la detección de mastitis en ganado bovino</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98; white-space:nowrap;">Project Manager · 12 meses</span>
+      </div>
+      <div class="mgmt-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.6rem 0; border-top:1px solid #ebe8e1;">
+        <span style="font-size:0.96rem; color:#34342f;">Prototipo para <strong style="font-weight:600; color:#1a1a18;">detección temprana de problemas nutricionales y fitosanitarios</strong> en cultivos de crisantemos</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98; white-space:nowrap;">Project Manager · 12 meses</span>
+      </div>
+      <div class="mgmt-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.6rem 0; border-top:1px solid #ebe8e1;">
+        <span style="font-size:0.96rem; color:#34342f;">Máquina para <strong style="font-weight:600; color:#1a1a18;">clasificación en tiempo real de granos de cacao</strong> por grado de calidad</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98; white-space:nowrap;">Project Manager · 12 meses</span>
+      </div>
+      <div class="mgmt-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.6rem 0; border-top:1px solid #ebe8e1;">
+        <span style="font-size:0.96rem; color:#34342f;"><strong style="font-weight:600; color:#1a1a18;">Sensor hiperespectral de bajo costo</strong> para mapas de diagnóstico en cultivos de caña panelera</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98; white-space:nowrap;">Project Manager · 12 meses</span>
+      </div>
+    </div>
+
+    <!-- ============ FORMACIÓN ============ -->
+    <div id="sec-edu" class="sec" style="margin:3.2rem 0 0.4rem; padding-top:1.1rem; border-top:2px solid #1a3c5e;">
+      <h2 style="margin:0; font-size:1.55rem; font-weight:500; letter-spacing:-0.015em; color:#1a1a18;">Formación y Docencia</h2>
+    </div>
+    <div style="margin-top:1.2rem;">
+      <h3 style="margin:0; font-size:1.18rem; font-weight:500; color:#1a1a18;">Tutor — Módulo de Competencias Digitales</h3>
+      <p style="margin:0.3rem 0 0; font-style:italic; font-size:0.95rem; color:#5d6b78;">Programa ExperiencePlus · Telice · 50 horas</p>
+      <p style="margin:0.8rem 0 0; max-width:44em; font-size:0.96rem; line-height:1.64; color:#34342f;">Tutor del Módulo de Competencias Digitales del programa interno de desarrollo profesional ExperiencePlus, orientado a capacitar al personal en herramientas de Microsoft 365, automatización, análisis de datos e IA generativa.</p>
+      <div style="margin-top:1rem;">
+        <div class="course-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.5rem 0; border-top:1px solid #ebe8e1;"><span style="font-size:0.94rem; color:#34342f;">Excel y Power BI — Análisis y Visualización de Datos</span><span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">12,5 h</span></div>
+        <div class="course-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.5rem 0; border-top:1px solid #ebe8e1;"><span style="font-size:0.94rem; color:#34342f;">Microsoft SharePoint — Curso completo SharePoint, Office 365</span><span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">9 h</span></div>
+        <div class="course-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.5rem 0; border-top:1px solid #ebe8e1;"><span style="font-size:0.94rem; color:#34342f;">Microsoft Power Automate para principiantes</span><span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">11,5 h</span></div>
+        <div class="course-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.5rem 0; border-top:1px solid #ebe8e1;"><span style="font-size:0.94rem; color:#34342f;">Microsoft Planner: tareas y proyectos en M365</span><span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">3,5 h</span></div>
+        <div class="course-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.5rem 0; border-top:1px solid #ebe8e1;"><span style="font-size:0.94rem; color:#34342f;">Colaboración con Microsoft Teams</span><span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">2,5 h</span></div>
+        <div class="course-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.5rem 0; border-top:1px solid #ebe8e1;"><span style="font-size:0.94rem; color:#34342f;">Microsoft Copilot 365: IA generativa en Microsoft 365</span><span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">7,5 h</span></div>
+        <div class="course-row" style="display:grid; grid-template-columns:1fr auto; gap:0.5rem 1.5rem; align-items:baseline; padding:0.5rem 0; border-top:1px solid #ebe8e1; border-bottom:1px solid #ebe8e1;"><span style="font-size:0.94rem; color:#34342f;">Introducción al Entorno Común de Datos de Autodesk Construction Cloud</span><span style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:#7a8a98;">3,5 h</span></div>
+      </div>
+    </div>
+
+      </td></tr></tbody>
+      <tfoot><tr><td class="ftr-space"></td></tr></tfoot>
+    </table>
+  </main>
+
+</div>
+
+</body>
+</html>
